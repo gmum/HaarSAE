@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "HaarSAE"
+type: software
+license: MIT
+authors: &authors
+  - {family-names: Bedychaj, given-names: Andrzej}
+  - {family-names: Wróbel, given-names: Adam}
+  - {family-names: Struski, given-names: Łukasz}
+  - {family-names: Śmieja, given-names: Marek}
+  - {family-names: Kurdziel, given-names: Marcin}
+  - {family-names: Tabor, given-names: Jacek}
+preferred-citation:
+  type: conference-paper
+  title: "HaarSAE: A Concept Is a Neighbourhood, Not an Atom"
+  authors: *authors
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  conference:
+    name: "AAAI 2027"
+  year: 2027

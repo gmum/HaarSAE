@@ -1,0 +1,32 @@
+# Forward-anneal ablation (supplement, Sec. C.2): the SAME linear ramp, run in the
+# opposite temporal order (lambda 0 -> 4). Same total compute, same set of
+# lambda values visited.
+name: forward_anneal
+out_dir: runs/forward_anneal
+
+model:
+  d: 13
+  k: 32
+  input_dim: 384
+  normalize_decoder: true
+  decoder_parallel_grad_removal: true
+  tie_init: true
+
+lam:
+  mode: forward
+  lambda_0: 4.0   # endpoint reached at the END under forward mode
+  lambda_T: 0.0   # starting value under forward mode
+
+train:
+  epochs: 800
+  batch_size: 4096
+  lr: 1.0e-3
+  weight_decay: 0.0
+  seed: 0
+  auxk_enabled: false
+  checkpoint_every: 40
+  log_every: 50
+
+data:
+  activations_dir: data/imagenet_vit_s
+  normalize_norm: true

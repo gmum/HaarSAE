@@ -1,0 +1,33 @@
+# HaarSAE on ConvNeXt-L global-pooled features (D=1536), ViT-L analog.
+# Identical to clip_vit_l14.yaml except input_dim and the activations dir.
+name: haarsae_convnext_large
+out_dir: runs/haarsae_convnext_large
+
+model:
+  d: 13
+  k: 32
+  input_dim: 1536         # ConvNeXt-L pre_logits dim
+  normalize_decoder: true
+  decoder_parallel_grad_removal: true
+  tie_init: true
+
+lam:
+  mode: reverse
+  lambda_0: 4.0
+  lambda_T: 0.0
+
+train:
+  epochs: 800
+  batch_size: 4096
+  lr: 1.0e-3
+  weight_decay: 0.0
+  seed: 0
+  auxk_enabled: false
+  checkpoint_every: 40
+  log_every: 50
+  num_workers: 4
+  amp: false
+
+data:
+  activations_dir: data/imagenet_convnext_large
+  normalize_norm: true

@@ -1,0 +1,32 @@
+# Flat top-k SAE baseline (§4.1): lambda == 0 throughout (no Haar pressure).
+# This is the "structure is a property of the schedule, not the architecture"
+# control -- it should show sibling correlation / CLIP lift within noise of 0.
+name: flat_baseline
+out_dir: runs/flat_baseline
+
+model:
+  d: 13
+  k: 32
+  input_dim: 384
+  normalize_decoder: true
+  decoder_parallel_grad_removal: true
+  tie_init: true
+
+lam:
+  mode: fixed
+  lambda_0: 0.0
+  lambda_T: 0.0
+
+train:
+  epochs: 800
+  batch_size: 4096
+  lr: 1.0e-3
+  weight_decay: 0.0
+  seed: 0
+  auxk_enabled: false
+  checkpoint_every: 40
+  log_every: 50
+
+data:
+  activations_dir: data/imagenet_vit_s
+  normalize_norm: true

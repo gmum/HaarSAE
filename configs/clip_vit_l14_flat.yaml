@@ -1,0 +1,31 @@
+# Flat top-k SAE baseline (lambda == 0) on CLIP ViT-L/14 image embeddings (D=768).
+# The lambda=0 control for the CLIP-B/16 post-hoc reorder experiment (§5).
+name: flat_baseline_clip_vit_l14
+out_dir: runs/flat_baseline_clip_vit_l14
+
+model:
+  d: 13
+  k: 32
+  input_dim: 768
+  normalize_decoder: true
+  decoder_parallel_grad_removal: true
+  tie_init: true
+
+lam:
+  mode: fixed
+  lambda_0: 0.0
+  lambda_T: 0.0
+
+train:
+  epochs: 800
+  batch_size: 4096
+  lr: 1.0e-3
+  weight_decay: 0.0
+  seed: 0
+  auxk_enabled: false
+  checkpoint_every: 40
+  log_every: 50
+
+data:
+  activations_dir: data/imagenet_clip_vit_l14
+  normalize_norm: true

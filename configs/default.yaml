@@ -1,0 +1,34 @@
+# HaarSAE headline configuration (§4): the reverse-anneal run.
+# d=13 -> n_leaf=8192 atoms, k=32, batch 4096, AdamW lr=1e-3, 800 epochs,
+# lambda annealed linearly 4 -> 0 over the whole run.
+name: haarsae_reverse
+out_dir: runs/haarsae_reverse
+
+model:
+  d: 13
+  k: 32
+  input_dim: 384
+  normalize_decoder: true
+  decoder_parallel_grad_removal: true
+  tie_init: true
+
+lam:
+  mode: reverse
+  lambda_0: 4.0
+  lambda_T: 0.0
+
+train:
+  epochs: 800
+  batch_size: 4096
+  lr: 1.0e-3
+  weight_decay: 0.0
+  seed: 0
+  auxk_enabled: false
+  checkpoint_every: 40
+  log_every: 50
+  num_workers: 4
+  amp: false
+
+data:
+  activations_dir: data/imagenet_vit_s
+  normalize_norm: true
