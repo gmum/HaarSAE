@@ -19,7 +19,7 @@ within a few levels. It is not a learned parent-child concept hierarchy. See
 ## Install
 
 ```bash
-git clone https://github.com/ABedychaj/HaarSAE.git
+git clone https://github.com/gmum/HaarSAE.git
 cd HaarSAE
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
